@@ -1,0 +1,22 @@
+# Dependencies — reinstalled inside the image
+node_modules
+
+# Build output — rebuilt inside the image
+dist
+
+# Environment files — secrets must never enter the image layer
+.env
+.env.*
+!.env.example
+
+# Dev / editor artifacts
+.git
+.gitignore
+.DS_Store
+*.log
+coverage
+.nyc_output
+
+# Test files — not needed at runtime
+tests
+jest.config.*
