@@ -1,0 +1,137 @@
+@use '../abstracts/variables' as *;
+
+.toast-stack {
+  position: fixed;
+  bottom: $spacing-6;
+  right: $spacing-6;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+  max-width: 380px;
+  width: 100%;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-3;
+  padding: $spacing-3 $spacing-4;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  pointer-events: auto;
+  animation: toastSlideIn 0.2s ease both;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+
+  &--success {
+    background: #dcfce7;
+    border-left: 4px solid $color-success;
+    color: #166534;
+  }
+
+  &--error {
+    background: #fee2e2;
+    border-left: 4px solid $color-danger;
+    color: #991b1b;
+  }
+
+  &--info {
+    background: #dbeafe;
+    border-left: 4px solid $color-info;
+    color: #1e40af;
+  }
+
+  &__message {
+    flex: 1;
+    line-height: 1.4;
+  }
+
+  &__close {
+    flex-shrink: 0;
+    padding: 0.125rem 0.25rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    opacity: 0.6;
+    font-size: $font-size-xs;
+    line-height: 1;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+.confirm-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-5;
+
+  &__message {
+    font-size: $font-size-sm;
+    color: $color-gray-700;
+    line-height: 1.6;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: $spacing-3;
+  }
+}
+
+.error-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: $spacing-4;
+  text-align: center;
+  padding: $spacing-8;
+
+  &__code {
+    font-size: 6rem;
+    font-weight: $font-weight-bold;
+    color: $color-gray-200;
+    line-height: 1;
+    margin: 0;
+  }
+
+  &__title {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-semibold;
+    color: $color-gray-900;
+    margin: 0;
+  }
+
+  &__message {
+    font-size: $font-size-base;
+    color: $color-gray-500;
+    max-width: 400px;
+    margin: 0;
+  }
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .toast-stack {
+    bottom: $spacing-4;
+    right: $spacing-4;
+    left: $spacing-4;
+    max-width: none;
+  }
+}

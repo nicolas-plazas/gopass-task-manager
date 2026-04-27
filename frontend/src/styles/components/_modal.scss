@@ -1,0 +1,94 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ─── Modal overlay ────────────────────────────────────────────────────────────
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba($color-black, 0.4);
+  @include flex-center;
+  z-index: $z-modal;
+  padding: $spacing-4;
+  animation: fade-in 150ms ease;
+}
+
+// ─── Modal container ──────────────────────────────────────────────────────────
+
+.modal {
+  @include card;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slide-up 200ms ease;
+
+  &__header {
+    @include flex-between;
+    padding: $spacing-5 $spacing-6;
+    border-bottom: 1px solid $color-gray-200;
+  }
+
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-gray-900;
+  }
+
+  &__close {
+    @include flex-center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: $radius-md;
+    color: $color-gray-500;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: $font-size-base;
+    transition: background-color $transition-fast, color $transition-fast;
+
+    &:hover {
+      background-color: $color-gray-100;
+      color: $color-gray-700;
+    }
+
+    &:focus-visible { @include focus-ring; }
+  }
+
+  &__body {
+    padding: $spacing-6;
+  }
+}
+
+// ─── Delete confirmation ──────────────────────────────────────────────────────
+
+.delete-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-5;
+
+  &__message {
+    font-size: $font-size-base;
+    color: $color-gray-700;
+    line-height: $line-height-relaxed;
+  }
+
+  &__actions {
+    @include flex-between;
+    gap: $spacing-3;
+
+    .btn { flex: 1; justify-content: center; }
+  }
+}
+
+// ─── Animations ───────────────────────────────────────────────────────────────
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

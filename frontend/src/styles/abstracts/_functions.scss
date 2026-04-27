@@ -1,0 +1,9 @@
+// ─── rem conversion ───────────────────────────────────────────────────────────
+@function rem($px) {
+  @return #{$px / 16}rem;
+}
+
+// ─── alpha color ─────────────────────────────────────────────────────────────
+@function alpha($color, $opacity) {
+  @return rgba($color, $opacity);
+}
